@@ -1,0 +1,114 @@
+:root {
+ --sky-blue: #87ceeb;
+ --sky-blue-light: #d6f0fb;
+ --sky-blue-dark: #4aa8d8;
+ --pastel-pink: #ffc8dd;
+ --pastel-pink-dark: #ff9ebb;
+ --text-dark: #3a4a5c;
+ --card-bg: #ffffff;
+ --bg-start: var(--sky-blue);
+ --bg-end: var(--pastel-pink);
+}
+
+
+[data-theme="dark"] {
+ --sky-blue: #3b6f8c;
+ --sky-blue-light: #2a3b4d;
+ --sky-blue-dark: #4aa8d8;
+ --pastel-pink: #6b3f55;
+ --pastel-pink-dark: #c2587f;
+ --text-dark: #e8f1f8;
+ --card-bg: #1b2430;
+ --bg-start: #0f1620;
+ --bg-end: #2a1d2e;
+}
+* {
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
+}
+body {
+ min-height: 100vh;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+ background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+}
+.calculator {
+ width: 340px;
+ padding: 20px;
+ background-color: var(--card-bg);
+ border-radius: 28px;
+ box-shadow: 0 15px 35px rgba(74, 168, 216, 0.35);
+ transition: background-color 0.3s;
+}
+.display {
+ height: 80px;
+ margin-bottom: 20px;
+ padding: 0 20px;
+ display: flex;
+ align-items: center;
+ justify-content: flex-end;
+ font-size: 2.2rem;
+ font-weight: 600;
+ color: var(--text-dark);
+ background-color: var(--sky-blue-light);
+ border: 3px solid var(--sky-blue);
+ border-radius: 18px;
+ overflow: hidden;
+}
+.buttons {
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 12px;
+}
+button {
+ height: 64px; font-family: inherit;
+ font-size: 1.4rem;
+ font-weight: 600;
+ color: var(--text-dark);
+ border: none;
+ border-radius: 16px;
+ cursor: pointer;
+ transition: opacity 0.2s, transform 0.1s;
+}
+button:hover {
+ opacity: 0.8;
+}
+button:active {
+ transform: scale(0.95);
+}
+.number,
+.decimal {
+ background-color: var(--sky-blue-light);
+ border-bottom: 4px solid var(--sky-blue);
+}
+.operator {
+ background-color: var(--pastel-pink);
+ border-bottom: 4px solid var(--pastel-pink-dark);
+}
+.clear {
+ background-color: var(--pastel-pink-dark);
+ color: #ffffff;
+ border-bottom: 4px solid #e57a9b;
+}
+.equals {
+ background-color: var(--sky-blue-dark);
+ color: #ffffff;
+ border-bottom: 4px solid #3688b3;
+}
+.zero {
+ grid-column: span 2;
+}
+
+
+.theme-toggle {
+ display: block;
+ height: 34px;
+ margin: 0 0 14px auto;
+ padding: 0 14px;
+ font-size: 0.85rem;
+ background-color: var(--sky-blue-light);
+ border: 2px solid var(--sky-blue);
+}
